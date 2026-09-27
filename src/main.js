@@ -1,15 +1,19 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import { createVuetify } from 'vuetify'
-import { aliases, mdi } from 'vuetify/iconsets/mdi'
+import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 import 'vuetify/styles'
-import '@mdi/font/css/materialdesignicons.css'
-import * as components from 'vuetify/components'
-import * as directives from 'vuetify/directives'
+import './styles/menu.css'
+import './styles/dialog.css'
+import './styles/progress.css'
+
+/* 不支持注册自定义属性（@property）的浏览器，进度条文字没法跟填充的 width 过渡逐帧同步，
+   progress.css 里准备了按 50% 整段换色的兜底分支，用这个类打开 */
+if (!('registerProperty' in (window.CSS ?? {}))) {
+  document.documentElement.classList.add('no-registered-props')
+}
 
 const vuetify = createVuetify({
-  components,
-  directives,
   theme: {
     defaultTheme: 'light',
     themes: {
@@ -36,8 +40,7 @@ const vuetify = createVuetify({
     VChip: { rounded: 0 },
     VDialog: { rounded: 0 },
     VSheet: { rounded: 0 },
-    VMenu: { rounded: 0 },
-    VList: { rounded: 0 },
+    // 浮层菜单（VMenu / VList）的外观统一在 src/styles/menu.css 里定义，这里不设 rounded
     VAlert: { rounded: 0 },
     VSnackbar: { rounded: 0 },
   },
@@ -46,6 +49,7 @@ const vuetify = createVuetify({
     aliases,
     sets: {
       mdi,
+      svg: mdi,
     },
   },
 })
